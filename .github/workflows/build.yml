@@ -31,17 +31,40 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
+      - name: Generate reference Flutter Android template
+        run: flutter create --platforms=android --org tech.forcom /tmp/ref_tmpl
+
       - name: Ensure Gradle wrapper exists
         run: |
           if [ ! -f android/gradlew ]; then
-            echo "gradlew missing, generating from a fresh Flutter Android template..."
-            flutter create --platforms=android /tmp/wrapper_tmpl
-            cp /tmp/wrapper_tmpl/android/gradlew android/gradlew
-            cp /tmp/wrapper_tmpl/android/gradlew.bat android/gradlew.bat
+            echo "gradlew missing, copying from the reference template..."
+            cp /tmp/ref_tmpl/android/gradlew android/gradlew
+            cp /tmp/ref_tmpl/android/gradlew.bat android/gradlew.bat
             mkdir -p android/gradle/wrapper
-            cp /tmp/wrapper_tmpl/android/gradle/wrapper/gradle-wrapper.jar android/gradle/wrapper/gradle-wrapper.jar
+            cp /tmp/ref_tmpl/android/gradle/wrapper/gradle-wrapper.jar android/gradle/wrapper/gradle-wrapper.jar
             chmod +x android/gradlew
           fi
+
+      - name: Sync Gradle/AGP/Kotlin plugin versions with reference template
+        run: |
+          cp /tmp/ref_tmpl/android/settings.gradle android/settings.gradle
+          cp /tmp/ref_tmpl/android/gradle/wrapper/gradle-wrapper.properties android/gradle/wrapper/gradle-wrapper.properties
+          python3 - <<'EOF'
+          import re
+          tmpl = open('/tmp/ref_tmpl/android/app/build.gradle').read()
+          m = re.search(r'plugins \{.*?\n\}\n', tmpl, re.S)
+          plugins_block = m.group(0)
+          cur = open('android/app/build.gradle').read()
+          new = re.sub(r'plugins \{.*?\n\}\n', plugins_block, cur, count=1, flags=re.S)
+          open('android/app/build.gradle', 'w').write(new)
+          print("---- new plugins block ----")
+          print(plugins_block)
+          EOF
+          cat android/settings.gradle
+          echo "----"
+          cat android/gradle/wrapper/gradle-wrapper.properties
+          echo "----"
+          cat android/app/build.gradle
 
       - name: Build debug APK
         run: flutter build apk --debug
