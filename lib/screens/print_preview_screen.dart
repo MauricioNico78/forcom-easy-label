@@ -574,7 +574,7 @@ class _LabelPreviewPainter extends CustomPainter {
         text: el.content.isEmpty ? 'Texto' : el.content,
         style: TextStyle(
           color: Colors.black,
-          fontSize: (el.fontSize * mmToPx * 0.9).clamp(8.0, 60.0),
+          fontSize: ((el.fontSize ?? 24) * mmToPx * 0.9).clamp(8.0, 60.0),
           fontWeight: el.bold ? FontWeight.bold : FontWeight.normal,
           fontStyle: el.italic ? FontStyle.italic : FontStyle.normal,
           fontFamily: 'Sansation',
@@ -603,7 +603,7 @@ class _LabelPreviewPainter extends CustomPainter {
         text: text,
         style: TextStyle(
           color: Colors.black,
-          fontSize: (el.fontSize * mmToPx * 0.9).clamp(8.0, 60.0),
+          fontSize: ((el.fontSize ?? 24) * mmToPx * 0.9).clamp(8.0, 60.0),
           fontFamily: 'Sansation',
         ),
       ),

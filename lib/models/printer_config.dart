@@ -5,7 +5,7 @@ class PrinterConfig {
   ConnectionType connectionType;
   String ipAddress;
   int port;
-  String? usbDevicePath;
+  int? usbDeviceId;
   bool isConnected;
 
   PrinterConfig({
@@ -13,7 +13,7 @@ class PrinterConfig {
     this.connectionType = ConnectionType.wifi,
     this.ipAddress = '192.168.1.100',
     this.port = 9100,
-    this.usbDevicePath,
+    this.usbDeviceId,
     this.isConnected = false,
   });
 
@@ -22,7 +22,7 @@ class PrinterConfig {
         'connectionType': connectionType.index,
         'ipAddress': ipAddress,
         'port': port,
-        'usbDevicePath': usbDevicePath,
+        'usbDeviceId': usbDeviceId,
       };
 
   factory PrinterConfig.fromJson(Map<String, dynamic> json) => PrinterConfig(
@@ -30,6 +30,6 @@ class PrinterConfig {
         connectionType: ConnectionType.values[json['connectionType'] ?? 0],
         ipAddress: json['ipAddress'] ?? '192.168.1.100',
         port: json['port'] ?? 9100,
-        usbDevicePath: json['usbDevicePath'],
+        usbDeviceId: json['usbDeviceId'],
       );
 }

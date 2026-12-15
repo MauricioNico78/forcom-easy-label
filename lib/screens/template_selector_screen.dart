@@ -6,13 +6,13 @@ import '../services/usb_printer_service.dart';
 import 'label_editor_screen.dart';
 
 class TemplateSelectorScreen extends StatefulWidget {
-  final PrinterConfig printerConfig;
+  final PrinterConfig currentPrinter;
   final WifiPrinterService wifiService;
   final UsbPrinterService usbService;
 
   const TemplateSelectorScreen({
     super.key,
-    required this.printerConfig,
+    required this.currentPrinter,
     required this.wifiService,
     required this.usbService,
   });
@@ -52,7 +52,7 @@ class _TemplateSelectorScreenState extends State<TemplateSelectorScreen> {
           template: _effectiveTemplate,
           mediaType: _mediaType,
           gapMm: _gap,
-          printerConfig: widget.printerConfig,
+          printerConfig: widget.currentPrinter,
           wifiService: widget.wifiService,
           usbService: widget.usbService,
         ),
@@ -423,7 +423,7 @@ class _TemplateSelectorScreenState extends State<TemplateSelectorScreen> {
               '(${tpl.widthDots}×${tpl.heightDots} pts)'),
           _infoRow('Impresión', _mediaType == 'direct' ? 'Térmica directa' : 'Transferencia térmica'),
           _infoRow('Separación', '$_gap mm entre etiquetas'),
-          _infoRow('Impresora', widget.printerConfig.name),
+          _infoRow('Impresora', widget.currentPrinter.name),
         ],
       ),
     );

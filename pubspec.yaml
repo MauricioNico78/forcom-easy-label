@@ -13,6 +13,7 @@ dependencies:
   # UI
   google_fonts: ^6.1.0
   flutter_svg: ^2.0.9
+  collection: ^1.18.0
 
   # Networking / WiFi printing
   dart_ping: ^8.0.1

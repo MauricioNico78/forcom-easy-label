@@ -13,6 +13,22 @@ class LabelTemplate {
     this.description,
   });
 
+  /// A custom, free-size template (not one of the fixed presets).
+  factory LabelTemplate.custom({
+    required double widthMm,
+    required double heightMm,
+  }) {
+    return LabelTemplate(
+      id: 'custom',
+      name: 'Personalizada',
+      widthMm: widthMm,
+      heightMm: heightMm,
+      description: 'Tamaño libre',
+    );
+  }
+
+  bool get isCustom => id == 'custom';
+
   // dpi base 203
   int get widthDots => (widthMm * 8).round();
   int get heightDots => (heightMm * 8).round();

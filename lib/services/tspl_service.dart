@@ -9,6 +9,31 @@ class TsplService {
   /// Convert mm to dots at 203 dpi
   static int mmToDots(double mm) => (mm * _dpi / 25.4).round();
 
+  /// Instance-friendly wrapper used by the print preview screen.
+  /// [mediaType] is 'direct' (gap sensor) or 'ribbon' (black mark).
+  /// [rotation] is applied on top of each element's own rotation.
+  String generateTspl({
+    required LabelTemplate template,
+    required List<LabelElement> elements,
+    required String mediaType,
+    required int gapMm,
+    int copies = 1,
+    int rotation = 0,
+  }) {
+    final rotatedElements = rotation == 0
+        ? elements
+        : elements
+            .map((e) => e.copyWith(rotation: (e.rotation + rotation) % 360))
+            .toList();
+    return generateJob(
+      template: template,
+      elements: rotatedElements,
+      copies: copies,
+      gapType: mediaType != 'ribbon',
+      gapMm: gapMm.toDouble(),
+    );
+  }
+
   /// Generate a complete TSPL job for the given template and elements.
   static String generateJob({
     required LabelTemplate template,
@@ -63,14 +88,14 @@ class TsplService {
         final text = el.type == ElementType.dateTime
             ? _formatDateTime(el.content)
             : el.content;
-        final fontSize = _tsplFontSize(el.fontSize);
+        final fontSize = _tsplFontSize(el.fontSize ?? 24);
         buf.writeln(
             'TEXT $x,$y,"$fontSize",$rot,1,1,"$text"');
         break;
 
       case ElementType.barcode:
-        final bcType = _tsplBarcodeType(el.barcodeType);
-        final hrp = el.showHumanReadable ? 'B' : 'N';
+        final bcType = _tsplBarcodeType(el.barcodeType ?? BarcodeType.code128);
+        final hrp = (el.showHumanReadable ?? true) ? 'B' : 'N';
         final h = mmToDots(el.height);
         buf.writeln(
             'BARCODE $x,$y,"$bcType",${h},1,$rot,2,$hrp,"${el.content}"');

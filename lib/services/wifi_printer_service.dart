@@ -10,7 +10,7 @@ class WifiPrinterService {
   bool get isConnected => _isConnected;
   String get currentIp => _ip;
 
-  Future<bool> connect(String ip, {int port = 9100}) async {
+  Future<bool> connect(String ip, [int port = 9100]) async {
     await disconnect();
     try {
       _socket = await Socket.connect(ip, port,
@@ -60,7 +60,7 @@ class WifiPrinterService {
   }
 
   /// Test connection with a simple status request (no print).
-  Future<bool> testConnection(String ip, {int port = 9100}) async {
+  Future<bool> testConnection(String ip, [int port = 9100]) async {
     try {
       final sock = await Socket.connect(ip, port,
           timeout: const Duration(seconds: 3));

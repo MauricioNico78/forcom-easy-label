@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:uuid/uuid.dart';
+import 'package:collection/collection.dart';
 import '../models/label_element.dart';
 import '../models/label_template.dart';
 import '../models/printer_config.dart';
@@ -752,7 +753,7 @@ class _LabelEditorScreenState extends State<LabelEditorScreen> {
               value: (el.fontSize ?? 24).toString(),
               onChanged: (v) {
                 final d = int.tryParse(v);
-                if (d != null) _updateSelected(el.copyWith(fontSize: d));
+                if (d != null) _updateSelected(el.copyWith(fontSize: d.toDouble()));
               },
             ),
             const SizedBox(width: 8),
@@ -865,7 +866,7 @@ class _LabelEditorScreenState extends State<LabelEditorScreen> {
           value: (el.lineThickness ?? 1).toString(),
           onChanged: (v) {
             final d = int.tryParse(v);
-            if (d != null) _updateSelected(el.copyWith(lineThickness: d));
+            if (d != null) _updateSelected(el.copyWith(lineThickness: d.toDouble()));
           },
         ),
       ],
