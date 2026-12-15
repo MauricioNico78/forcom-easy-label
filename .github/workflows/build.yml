@@ -8,6 +8,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -74,8 +76,8 @@ jobs:
       - name: Build debug APK
         run: flutter build apk --debug
 
-      - name: Build release APK (unsigned)
-        run: flutter build apk --release
+      - name: Build release APK (smaller, split per architecture)
+        run: flutter build apk --release --split-per-abi
         continue-on-error: true
 
       - name: Upload debug APK
@@ -85,9 +87,30 @@ jobs:
           path: build/app/outputs/flutter-apk/app-debug.apk
           if-no-files-found: error
 
-      - name: Upload release APK
+      - name: Upload release APKs (per architecture)
         uses: actions/upload-artifact@v4
         with:
-          name: forcom-easy-label-release-apk
-          path: build/app/outputs/flutter-apk/app-release.apk
+          name: forcom-easy-label-release-apks
+          path: build/app/outputs/flutter-apk/app-*-release.apk
           if-no-files-found: ignore
+
+      - name: List release APK sizes
+        run: ls -lh build/app/outputs/flutter-apk/ || true
+        continue-on-error: true
+
+      - name: Publish APKs to a GitHub Release (stable download link, no size limit)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest-build
+          name: "Último build (automático)"
+          body: |
+            APK generado automáticamente por GitHub Actions desde el commit ${{ github.sha }}.
+
+            - `app-debug.apk`: versión de prueba, sirve para cualquier celular Android, pero pesa más.
+            - `app-arm64-v8a-release.apk`: versión optimizada (más liviana y más rápida) para la gran mayoría de celulares Android actuales. **Esta es la que conviene enlazar desde forcom.tech.**
+          prerelease: true
+          make_latest: false
+          files: |
+            build/app/outputs/flutter-apk/app-debug.apk
+            build/app/outputs/flutter-apk/app-*-release.apk
+          fail_on_unmatched_files: false
