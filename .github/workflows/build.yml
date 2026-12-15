@@ -49,6 +49,11 @@ jobs:
         run: |
           cp /tmp/ref_tmpl/android/settings.gradle android/settings.gradle
           cp /tmp/ref_tmpl/android/gradle/wrapper/gradle-wrapper.properties android/gradle/wrapper/gradle-wrapper.properties
+          # Force a modern Kotlin Gradle plugin version: some pub.dev plugins (e.g.
+          # shared_preferences_android) ship Kotlin-compiled classes newer than the
+          # version Flutter's own template pins, causing "incompatible version of
+          # Kotlin" / "Unresolved reference" errors during compileDebugKotlin.
+          sed -i 's/id "org.jetbrains.kotlin.android" version "[^"]*"/id "org.jetbrains.kotlin.android" version "1.9.22"/' android/settings.gradle
           python3 - <<'EOF'
           import re
           tmpl = open('/tmp/ref_tmpl/android/app/build.gradle').read()
