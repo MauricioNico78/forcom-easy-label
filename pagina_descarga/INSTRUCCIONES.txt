@@ -1,0 +1,51 @@
+╔══════════════════════════════════════════════════════════════╗
+║          FORCOM EASY LABEL — Página de Descarga             ║
+║          Instrucciones para subir a forcom.tech              ║
+╚══════════════════════════════════════════════════════════════╝
+
+CONTENIDO DE ESTA CARPETA:
+─────────────────────────
+  index.html              → Página de descarga (la que ve el usuario)
+  FORCOM_EasyLabel.apk    → (Acá va el APK compilado)
+  INSTRUCCIONES.txt       → Este archivo
+
+
+PASOS PARA PUBLICAR:
+────────────────────
+
+1. COMPILAR EL APK
+   - En tu PC con Windows, abrí la carpeta del proyecto
+   - Ejecutá COMPILAR.sh (con Git Bash o WSL)
+   - El APK se genera como FORCOM_EasyLabel.apk
+
+2. COPIAR EL APK A ESTA CARPETA
+   - Copiá FORCOM_EasyLabel.apk a esta misma carpeta
+     (al lado de index.html)
+
+3. SUBIR A forcom.tech
+   - Entrá al panel de tu hosting (cPanel, FileManager, FTP, etc.)
+   - Creá la carpeta /easylabel/ dentro del directorio principal
+   - Subí los 2 archivos:
+       • index.html
+       • FORCOM_EasyLabel.apk
+
+4. VERIFICAR
+   - Abrí https://forcom.tech/easylabel/ en tu celular
+   - Probá el botón DESCARGAR APP
+   - Escaneá el QR desde otro celular
+
+
+ESTRUCTURA EN EL SERVIDOR:
+─────────────────────────
+  forcom.tech/
+  └── easylabel/
+      ├── index.html              ← Página de descarga
+      └── FORCOM_EasyLabel.apk    ← La app
+
+
+NOTAS:
+──────
+• El QR apunta a: https://forcom.tech/easylabel/FORCOM_EasyLabel.apk
+• Si cambiás la URL, editá el QR en index.html (línea del <img src>)
+• La página es responsive (se ve bien en celular y PC)
+• No necesita base de datos ni PHP, es HTML puro
